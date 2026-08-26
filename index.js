@@ -15,7 +15,7 @@ const io = new SocketIoServer(httpServer);
 
 mongoose
   .connect(
-    "REDACTED_MONGODB_URI",
+    process.env.MONGO_DB_URI || "REDACTED_MONGODB_URI",
   )
   .then(() => {
     console.log("Connection success to DB");
@@ -153,7 +153,7 @@ io.on("connection", (socket) => {
       }
 
       let player = room.players.find(
-        (player) => (player.socketID = winnerSocketId),
+        (player) => player.socketID === winnerSocketId,
       );
 
       player.points += 1;
